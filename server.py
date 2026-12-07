@@ -11,7 +11,7 @@ PUBLIC_HOST = os.environ.get("PUBLIC_HOST", "localhost:8000")
 async def twiml(request: Request):
     xml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <Response><Connect><ConversationRelay url="wss://{PUBLIC_HOST}/ws"
- welcomeGreeting="Hi, I can estimate your energy bill and subsidy savings. What is your monthly usage in kilowatt hours?"
+ welcomeGreeting="Hi, I can estimate your monthly energy bill. What is your monthly usage in kilowatt hours?"
  interruptible="true" /></Connect></Response>"""
     return Response(xml, media_type="text/xml")
 
